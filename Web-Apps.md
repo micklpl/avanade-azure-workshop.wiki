@@ -78,7 +78,7 @@ Deploy your application.
 
 Open 'Application settings` tab.
 
-![](https://ibb.co/gbC0dS)
+![](https://image.ibb.co/iAWFCn/image.png)
 
 Add new entry in `Application settings` section setting key to `githubUrl` and value to your github account homepage.
 
