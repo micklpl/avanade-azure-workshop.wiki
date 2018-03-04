@@ -2,6 +2,7 @@
 
 `web-app-deployment`
 `web-app-alerts`
+`web-app-scaling`
 
 ## Deployment
 
@@ -35,6 +36,35 @@ You should be able to see that the event has happened.
 
 Open `Quotas` tab for a Web App and observe Free tier limits.
 
-## Scale-out
+## Scaling
+
+`git checkout web-app-scaling`
+
+Run the app locally and observe footer value. 
+
+Deploy your application and observe footer value.
+
+Go to `Scale up (App Service plan)` tab and choose `B1 Basic` tier.
+
+![](https://image.ibb.co/jkXYyS/image.png)
+
+Refresh the website and observe footer value.
+
+Open DevController.cs and then naviagate to `/Dev` on your Azure deployment.
+
+Go to `Scale out (App Service plan)` tab and increase the number of instances.
+
+Go to `Scale up (App Service plan)` tab and choose `S1 Standard` tier.
+
+![](https://image.ibb.co/bPcrJS/image.png)
+
+Go to `Scale out (App Service plan)` tab.
+
+Add two autoscaling rules:
+
+1. Increase the number of VMs by 1 each time when memory usage exceeds 90% for at least one hour
+2. Set the number of instances to 6 for weekends and to 8 for evenings (20-24) during workdays
+
+Go to `Scale up (App Service plan)` tab and switch back to `Free` tier.
 
 ## Working with App Settings
