@@ -33,6 +33,8 @@ Navigate back to alerts tab. Observe the results.
 
 You should be able to see that the event has happened.
 
+Open `Quotas` tab for a Web App and observe Free tier limits.
+
 ## Scale-out
 
 ## Working with App Settings
