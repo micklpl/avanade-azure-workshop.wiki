@@ -1,6 +1,7 @@
 ## Available tags
 
 `web-app-deployment`
+`web-app-alerts`
 
 ## Deployment
 
@@ -13,6 +14,24 @@ In Visual Studio right click on ASP.NET MVC project and select `Publish` option.
 You should be able to browse your application deployed on azurewebsites.net domain.
 
 ## Alerts
+
+`git checkout web-app-alerts`
+
+Open `Web.config` file and observe `system.webServer` section.
+
+Open `Alerts` tab for Web App.
+
+![](https://image.ibb.co/jVtLv7/image.png)
+
+Add new alert for Web App (not for App Service Plan) where Data Out is greater than 5MB for the last 5 minutes. 
+
+Deploy your Web Application.
+
+Try to open `Music` tab and watch the video.
+
+Navigate back to alerts tab. Observe the results.
+
+You should be able to see that the event has happened.
 
 ## Scale-out
 
