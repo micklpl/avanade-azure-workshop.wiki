@@ -3,6 +3,7 @@
 `web-app-deployment`
 `web-app-alerts`
 `web-app-scaling`
+`web-app-settings`
 
 ## Deployment
 
@@ -68,3 +69,19 @@ Add two autoscaling rules:
 Go to `Scale up (App Service plan)` tab and switch back to `Free` tier.
 
 ## Working with App Settings
+
+`git checkout web-app-settings`
+
+Observe `web.config` `appSettings` section and `_Layout.html` file. 
+
+Deploy your application.
+
+Open 'Application settings` tab.
+
+![](https://ibb.co/gbC0dS)
+
+Add new entry in `Application settings` section setting key to `githubUrl` and value to your github account homepage.
+
+Save the settings and refresh the page.
+
+You should be navigated to your github homepage when you click the link in page's footer
