@@ -27,7 +27,10 @@ Open Deploy-AzureResourceGroup.ps1 file and edit line 32.
 Open PowerShell window from:
 
 `\avanade-azure-workshop\src\Avanade.AzureWorkshop\Avanade.AzureWorkshop.ResourceGroup`.
-Type: `Login-AzureRmAccount`
+
+Type:
+
+`Login-AzureRmAccount`
 
 Provide your credentials and continue.
 
