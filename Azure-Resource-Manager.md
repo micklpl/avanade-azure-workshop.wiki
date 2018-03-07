@@ -6,15 +6,15 @@
 
 If you are subscribed to more than one subscription you can choose which one to use during deployment. Go to http://portal.azure.com, click on use profile at top right corner and click "View my bill".
 
-![View my bill](https://ibb.co/cvnvF7)
+![View my bill](https://image.ibb.co/iVrcTS/view_my_bill.png)
 
 On left menu click "Subscriptions".
 
-![Subscriptions](https://ibb.co/jrgcTS)
+![Subscriptions](https://image.ibb.co/iLpmNn/subscriptions.png)
 
 Copy subscription id or name.
 
-![Subscription name](https://ibb.co/eFDroS)
+![Subscription name](https://image.ibb.co/hwhUa7/my_subscriptions.png)
 
 ## Deployment
 
@@ -22,7 +22,7 @@ Copy subscription id or name.
 
 Open Deploy-AzureResourceGroup.ps1 file and edit line 32.
 
-![Code](https://ibb.co/eCifhn)
+![Code](https://image.ibb.co/ivUaF7/id.png)
 
 Open PowerShell window from:
 
