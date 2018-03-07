@@ -24,6 +24,10 @@ Open Deploy-AzureResourceGroup.ps1 file and edit line 32.
 
 ![Code](https://image.ibb.co/ivUaF7/id.png)
 
+Open azuredeploy.json file and edit line 6. Set custom value of a prefix.
+
+![Code](https://image.ibb.co/bResCn/code.png)
+
 Open PowerShell window from:
 
 `\avanade-azure-workshop\src\Avanade.AzureWorkshop\Avanade.AzureWorkshop.ResourceGroup`.
