@@ -17,9 +17,14 @@ Copy subscription id or name.
 
 `git checkout rm-template`
 
-Open PowerShell window from: `\avanade-azure-workshop\src\Avanade.AzureWorkshop\Avanade.AzureWorkshop.ResourceGroup`.
+Open Deploy-AzureResourceGroup.ps1 file and edit line 32.
+![Code](https://ibb.co/eCifhn)
+
+Open PowerShell window from:
+`\avanade-azure-workshop\src\Avanade.AzureWorkshop\Avanade.AzureWorkshop.ResourceGroup`.
 Type: `Login-AzureRmAccount`
 
 Provide your credentials and continue.
 
-Run template deployment: `.\Deploy-AzureResourceGroup.ps1 -ResourceGroupLocation "southcentralus" -ResourceGroupName "testInfusion" -TemplateFile ".\azuredeploy.json" -TemplateParametersFile ".\azuredeploy.parameters.json" -UploadArtifacts`
+Run template deployment:
+`.\Deploy-AzureResourceGroup.ps1 -ResourceGroupLocation "southcentralus" -ResourceGroupName "AvanadeWorkshop" -TemplateFile ".\azuredeploy.json" -TemplateParametersFile ".\azuredeploy.parameters.json" -UploadArtifacts`
