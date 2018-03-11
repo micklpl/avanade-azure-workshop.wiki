@@ -1,1 +1,126 @@
-a
+## Available tags
+`storage-add-data-to-tables`
+
+## Azure Table Storage Basics
+
+`git checkout storage-add-data-to-tables`
+
+Add **WindowsAzure.Storage** NuGet to **WebApp** project.
+
+![](https://image.ibb.co/fVdC2n/image.png)
+
+`Open Models/Table Storage Models` folder in WebApp and add following classes:
+
+
+     public class TeamEntity : TableEntity
+     {
+       public TeamEntity()
+       {
+
+       }
+       public TeamEntity(string partition, string id)
+       {
+           PartitionKey = partition;
+           RowKey = id;
+       }
+       public char Group { get; set; }
+       public string Name { get; set; }
+       public string Url { get; set; }
+       public string Flag { get; set; }
+       public int Points { get; set; }
+    }
+
+    public class PlayerEntity : TableEntity
+    {
+        public PlayerEntity(string teamId, string id)
+        {
+            PartitionKey = teamId;
+            RowKey = id;
+        }
+
+        public string TeamId { get { return PartitionKey; } }
+        public int? Number { get; set; }
+        public string Position { get; set; }
+        public string FullName { get; set; }
+        public DateTime DateOfBirth { get; set; }
+        public string Club { get; set; }
+        public int Goals { get; set; }
+        public string Thumbnail { get; set; }
+    }
+
+Open DevController and modify `MapPlayer` and `MapTeam` methods replacing `dynamic` as a return value with `PlayerEntity` and `TeamEntity`
+
+    private PlayerEntity MapPlayer(Player player)
+    {
+        return new PlayerEntity(player.TeamId, Guid.NewGuid().ToString())
+        {
+            Club = player.Club,
+            DateOfBirth = player.DateOfBirth,
+            Number = player.Number,
+            Position = player.Position,
+            FullName = player.FullName
+        };
+    }
+
+    private TeamEntity MapTeam(Team team)
+    {
+        return new TeamEntity(2018.ToString(), team.Name.Replace(" ", ""))
+        {
+            Flag = team.Flag,
+            Name = team.Name,
+            Group = team.Group
+        };
+    }
+ 
+Open `TeamsRepository` and add following method
+
+    private CloudTableClient GetClient()
+    {
+        CloudStorageAccount storageAccount = CloudStorageAccount.Parse(ConfigurationManager.AppSettings["storageConnectionString"]);
+        return storageAccount.CreateCloudTableClient();
+    }
+
+Implement `StoreTeams` and `StorePlayers` methods:
+
+        public async Task StoreTeams(IEnumerable<TeamEntity> teams)
+        {
+            var tableClient = GetClient();
+            CloudTable table = tableClient.GetTableReference("teams");
+
+            await table.CreateIfNotExistsAsync();
+
+            TableBatchOperation batchOperation = new TableBatchOperation();
+
+            foreach(var team in teams)
+            {
+                batchOperation.Insert(team);
+            }
+
+            table.ExecuteBatch(batchOperation);
+        }
+
+        public async Task StorePlayers(IEnumerable<PlayerEntity> players)
+        {
+            var tableClient = GetClient();
+            CloudTable table = tableClient.GetTableReference("players");
+
+            await table.CreateIfNotExistsAsync();            
+
+            foreach (var group in players.GroupBy(p => p.PartitionKey))
+            {
+                foreach(var player in group)
+                {
+                    TableBatchOperation batchOperation = new TableBatchOperation();
+                    batchOperation.Insert(player);
+                    table.ExecuteBatch(batchOperation);
+                }                
+            }            
+        }
+
+Open Azure Portal and navigate to storage account, open `Access keys` section and copy one of Connection Strings. Then paste it into `storageConnectionString` value in Web.config file.
+
+Run the application. Enter /Dev url and click `Fill Azure Table Storage` 
+
+Download Azure Storage Explorer ([link](https://azure.microsoft.com/en-us/features/storage-explorer/)) and log in using your Azure account credentials.
+
+TODO: storage explorer tasks
