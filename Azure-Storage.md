@@ -1,5 +1,5 @@
 ## Available tags
-`storage-add-data-to-tables`
+`storage-add-data-to-tables` `storage-read-data`
 
 ## Azure Table Storage Basics
 
@@ -129,3 +129,30 @@ Expan tables and browse the data. Try to find:
 * all the teams from group H
 * all the players  with number 10
 * all the players under 20
+
+## Azure Table Storage Basics (2)
+
+`git checkout storage-read-data`
+
+Run the application and observe the data flow. 
+
+Open `TeamsRepository.cs` and implement two missing methods:
+
+    public IEnumerable<TeamEntity> FetchTeams()
+    {
+        var tableClient = GetClient();
+        CloudTable table = tableClient.GetTableReference("teams");
+        var query = new TableQuery<TeamEntity>();
+        return table.ExecuteQuery(query).OrderBy(f => f.Group);
+    }
+
+    public IEnumerable<PlayerEntity> FetchPlayers(string teamId)
+    {
+        var tableClient = GetClient();
+        CloudTable table = tableClient.GetTableReference("players");
+        var query = new TableQuery<PlayerEntity>()
+                            .Where(TableQuery.GenerateFilterCondition(nameof(PlayerEntity.PartitionKey), QueryComparisons.Equal, teamId));
+        return table.ExecuteQuery(query).OrderBy(f => f.Number);
+    }
+
+Deploy your Web App, make sure that app settings contains table storage connection string. 
