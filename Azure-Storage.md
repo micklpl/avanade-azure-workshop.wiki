@@ -121,6 +121,11 @@ Open Azure Portal and navigate to storage account, open `Access keys` section an
 
 Run the application. Enter /Dev url and click `Fill Azure Table Storage` 
 
+## Azure Storage Explorer
+
 Download Azure Storage Explorer ([link](https://azure.microsoft.com/en-us/features/storage-explorer/)) and log in using your Azure account credentials.
 
-TODO: storage explorer tasks
+Expan tables and browse the data. Try to find:
+* all the teams from group H
+* all the players  with number 10
+* all the players under 20
