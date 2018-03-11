@@ -23,7 +23,7 @@ Add **WindowsAzure.Storage** NuGet to **WebApp** project.
            PartitionKey = partition;
            RowKey = id;
        }
-       public char Group { get; set; }
+       public string Group { get; set; }
        public string Name { get; set; }
        public string Url { get; set; }
        public string Flag { get; set; }
@@ -68,7 +68,7 @@ Open DevController and modify `MapPlayer` and `MapTeam` methods replacing `dynam
         {
             Flag = team.Flag,
             Name = team.Name,
-            Group = team.Group
+            Group = team.Group.ToString()
         };
     }
  
