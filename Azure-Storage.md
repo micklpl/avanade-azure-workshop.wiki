@@ -1,5 +1,5 @@
 ## Available tags
-`storage-add-data-to-tables` `storage-read-data`
+`storage-add-data-to-tables` `storage-read-data` `storage-images-api`
 
 ## Azure Table Storage Basics
 
@@ -156,3 +156,19 @@ Open `TeamsRepository.cs` and implement two missing methods:
     }
 
 Deploy your Web App, make sure that app settings contains table storage connection string. 
+
+## Bing Search API
+
+`git checkout storage-images-api`
+
+Open Azure Portal and Navigate to your Resource Group. Add New Resource.
+
+Type in `Bing Search` and choose `Bing Search v7 APIs`. Create resource choosing S3 pricing tier.
+
+![](https://image.ibb.co/mfG1xn/image.png)
+
+Open `Keys` tab, copy first key and paste it into appSettings in Web.config as `bingImagesSearchKey` and in `Application Settings` of your Web App.
+
+Run the application, browse player profiles.
+
+Open Bing API resource, observe `Monitoring` diagrams
