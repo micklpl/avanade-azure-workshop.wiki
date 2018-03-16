@@ -1,5 +1,5 @@
 ## Available tags
-`storage-add-data-to-tables` `storage-read-data` `storage-images-api`
+`storage-add-data-to-tables` `storage-read-data` `storage-images-api` `storage-blobs`
 
 ## Azure Table Storage Basics
 
@@ -172,3 +172,62 @@ Open `Keys` tab, copy first key and paste it into appSettings in Web.config as `
 Run the application, browse player profiles.
 
 Open Bing API resource, observe `Monitoring` diagrams
+
+## Azure Blob Storage
+
+`git checkout storage-blobs`
+
+Open `PlayersService.cs` and analyze `GetPlayerImages` method. Try to implement all empty methods used there.
+
+Open `BinaryFilesRepository` and add following method:
+
+    private CloudBlobClient GetBlobStorageClient()
+    {
+       CloudStorageAccount storageAccount = CloudStorageAccount.Parse(ConfigurationManager.AppSettings["storageConnectionString"]);
+       return storageAccount.CreateCloudBlobClient();
+    }
+
+Implement `SaveBlob` method:
+
+    public void SaveBlob(string containerName, string fileName, byte[] bytes)
+    {
+        var cloudBlobClient = GetBlobStorageClient();
+        var container = $"{containerName}-{fileName}".ToLower();
+        var cloudBlobContainer = cloudBlobClient.GetContainerReference(container);
+        cloudBlobContainer.CreateIfNotExists();
+
+        BlobContainerPermissions permissions = new BlobContainerPermissions
+        {
+            PublicAccess = BlobContainerPublicAccessType.Blob
+        };
+        cloudBlobContainer.SetPermissions(permissions);
+
+        CloudBlockBlob cloudBlockBlob = cloudBlobContainer.GetBlockBlobReference(Guid.NewGuid().ToString() + ".png");
+
+        using (var stream = new MemoryStream(bytes, writable: false))
+        {
+            cloudBlockBlob.UploadFromStream(stream);
+        }            
+    }
+
+Try to run the application and open few player profiles. Open Storage Explorer. Locate your blobs. Click on Properties tab. Copy the URL and try to open it in the browser.
+
+Implement missing repository methods:
+
+    public bool AnyFileExists(string containerName, string fileName)
+    {
+        var cloudBlobClient = GetBlobStorageClient();
+        var container = $"{containerName}-{fileName}".ToLower();
+        var cloudBlobContainer = cloudBlobClient.GetContainerReference(container);
+        return cloudBlobContainer.Exists();
+    }
+
+    public List<string> GetBlobUrls(string containerName, string fileName)
+    {
+        var cloudBlobClient = GetBlobStorageClient();
+        var container = $"{containerName}-{fileName}".ToLower();
+        var cloudBlobContainer = cloudBlobClient.GetContainerReference(container);
+        return cloudBlobContainer.ListBlobs().Select(b => b.Uri.ToString()).ToList();
+    }
+
+Open Azure Portal and browse Storage account metrics.
