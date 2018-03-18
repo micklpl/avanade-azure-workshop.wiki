@@ -10,15 +10,16 @@ Add **WindowsAzure.ServiceBus** NuGet to **WebApp** project.
 
 Add Service Bus keys to Web.config.
 
-`<add key="serviceBusScheme" value="sb" />
+<add key="serviceBusScheme" value="sb" />
 
 <add key="serviceBusServiceName" value="NAME_OF_SERVICE_BUS_RESOURCE" />
 
 <add key="serviceBusSharedAccessKeyName" value="RootManageSharedAccessKey" />
 
-<add key="serviceBusSharedAccessKeyValue" value="" />`
+<add key="serviceBusSharedAccessKeyValue" value="" />
 
 Get values from Azure Portal. Click on Service Bus resource, go to "Shared access policies" and copy one of the keys.
+
 ![](https://image.ibb.co/nmEPAH/servicebus_keys.png)
 
 `Open BusinessLogic/TeamService.cs` class and add the code to send a message to the Service Bus at the end of `PlayGame` method:
