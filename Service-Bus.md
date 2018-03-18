@@ -10,7 +10,7 @@ Add **WindowsAzure.ServiceBus** NuGet to **WebApp** project.
 
 Add Service Bus keys to Web.config.
 
-<add key="serviceBusScheme" value="sb" />
+`<add key="serviceBusScheme" value="sb" />`
 
 <add key="serviceBusServiceName" value="NAME_OF_SERVICE_BUS_RESOURCE" />
 
