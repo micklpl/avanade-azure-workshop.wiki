@@ -29,6 +29,7 @@ Open `Models/ServiceBusModels` folder in WebApp and add following classes:
     {
     }
 
+And
 
     public class GameMessageModel : BaseMessageModel
     {
