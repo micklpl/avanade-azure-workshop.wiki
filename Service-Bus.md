@@ -217,7 +217,7 @@ and include this code at the beginning of `Main()` method:
 
 Add a new service that will process incomming message:
 
-public class GamesService
+    public class GamesService
     {
         private readonly TeamsRepository _teamsRepository;
 
@@ -317,5 +317,8 @@ Update `Functions.cs`, update ProcessTopic method body with the following code:
                     textWriter.WriteLine($"Unexpected error {ex.Message} {ex.StackTrace} {ex.InnerException}");
                     throw;
                 }
-
             }
+
+## Azure Service Bus full flow
+
+`git checkout service-bus-process-message`
