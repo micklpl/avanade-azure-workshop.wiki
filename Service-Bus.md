@@ -179,3 +179,38 @@ And the following code to Functions.cs file:
         }
     }
 
+
+## Azure Service Bus process message
+
+`git checkout service-bus-add-webjob`
+
+Register services in the web jobs project. Add a new file `IocConfig.cs`:
+
+    public class IocConfig
+    {
+        private static IContainer _container;
+
+        public IocConfig()
+        {
+            var builder = new ContainerBuilder();
+
+            builder.RegisterType<GamesService>();
+            builder.RegisterType<TeamsRepository>();
+
+            _container = builder.Build();
+        }
+
+        public IContainer GetConfiguredContainer()
+        {
+            return _container;
+        }
+    }
+
+Update `Program.cs` class, add this property:
+
+public static IContainer Container { get; private set; }
+
+and include this code at the beginning of `Main()` method:
+
+            var container = new IocConfig();
+            Container = container.GetConfiguredContainer();
