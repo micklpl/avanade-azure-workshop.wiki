@@ -1,7 +1,7 @@
 ## Available tags
 `service-bus-infrastructure` `service-bus-send-message` `service-bus-add-webjob` `service-bus-process-message`
 
-## Azure Service Bus Basics
+## Azure Service Bus send message
 
 `git checkout service-bus-infrastructure`
 
@@ -125,3 +125,57 @@ Open `BusinessLogic/TeamService.cs` class and add the code to send a message to 
             };
 
             _topicService.SendMessage(gameMessageModel);
+
+
+## Azure Service Bus add webjob
+
+`git checkout service-bus-send-message`
+
+Right click on **WebApp** project and add `New Azure WebJob Project`.
+
+![](https://image.ibb.co/eD1J4c/add_webjob.png)
+
+Make sure that newly created project is in the same .Net Framework version.
+
+Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **WebApp** project.
+
+![](https://image.ibb.co/hKzhVH/install_servicebus.png)
+
+Check if other packages such as `Newtonsoft.Json` and `WindowsAzure.Storage` are at same versions across other projects.
+
+Paste the following code to Program.cs file:
+
+    internal class Program
+    {
+        private static void Main()
+        { 
+            var config = new JobHostConfiguration();
+            config.UseServiceBus();
+            var host = new JobHost(config);
+            // The following code ensures that the WebJob will be running continuously
+            host.RunAndBlock();
+        }
+    }
+
+And the following code to Functions.cs file:
+
+    public class Functions
+    {
+        private const string SubscriptionName = "webjobssubscription";
+
+        public async Task ProcessGameMessage([ServiceBusTrigger(nameof(GameMessageModel), SubscriptionName)] GameMessageModel message, TextWriter textWriter)
+        {
+            await ProcessTopic(message, textWriter);
+        }
+
+        private async Task ProcessTopic<TTopic>(TTopic message, TextWriter textWriter) where TTopic : BaseMessageModel
+        {
+            await WriteMessage($"Processing topic message {typeof(TTopic).Name}. Body: {JsonConvert.SerializeObject(message)}", textWriter);
+        }
+
+        private static async Task WriteMessage(string message, TextWriter writer)
+        {
+            await writer.WriteLineAsync(message);
+        }
+    }
+
