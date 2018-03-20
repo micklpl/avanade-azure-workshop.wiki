@@ -1,9 +1,9 @@
 ## Available tags
-`scheduler-consume-message` `scheduler-`
+`scheduler-consume-message` `scheduler-send-email`
 
 ## Azure Scheduler Job Collection consume message
 
-`git checkout scheduler-`
+`git checkout service-bus-process-message`
 
 Add this code to **Topics** project, Functions.cs
 
@@ -20,7 +20,7 @@ Test connection by triggering a message from Portal Azure.
 
 `git scheduler-consume-message`
 
-Install RestSharp nuget package.
+Add **RestSharp** NuGet to **WebApp** project.
 
 ![](https://image.ibb.co/j6PyNx/restsharp.png)
 
@@ -41,7 +41,7 @@ Create MailgunService in Services. Put your email in the code.
             request.AddParameter("domain", "sandboxc0852d6e6a1c4f2685f9333b377bdb28.mailgun.org", ParameterType.UrlSegment);
             request.Resource = "{domain}/messages";
             request.AddParameter("from", "Mailgun Sandbox <postmaster@sandboxc0852d6e6a1c4f2685f9333b377bdb28.mailgun.org>");
-            request.AddParameter("to", "example@gmail.com");
+            request.AddParameter("to", **"example@gmail.com"**);
             request.AddParameter("subject", "World Cup Newsletter");
             request.AddParameter("text", "Daily Summary");
             request.Method = Method.POST;
@@ -51,8 +51,6 @@ Create MailgunService in Services. Put your email in the code.
             return response.StatusCode;
         }
     }
-
-
 
 Create NewsletterService in BusinessLogic.
 
@@ -71,7 +69,6 @@ Create NewsletterService in BusinessLogic.
         }
     }
 
-
 Register new services in Autofac.
 
 Update Functions.cs
@@ -79,3 +76,8 @@ Update Functions.cs
          var newsletterService = scope.Resolve<NewsletterService>();
          await newsletterService.SendNewsletter();
 
+Trigger a message from Portal Azure.
+
+## Azure Scheduler Job Collection code complete
+
+`git checkout scheduler-send-email`
