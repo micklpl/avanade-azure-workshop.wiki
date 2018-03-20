@@ -22,36 +22,40 @@ Test connection by triggering a message from Portal Azure.
 
 Install RestSharp nuget package.
 
-Create MailgunService in Services.
+![](https://image.ibb.co/j6PyNx/restsharp.png)
 
-﻿using Avanade.AzureWorkshop.WebApp.Services;
-using System.Threading.Tasks;
+Create MailgunService in Services. Put your email in the code.
 
-namespace Avanade.AzureWorkshop.WebApp.BusinessLogic
-{
-    public class NewsletterService
+    public class MailgunService
     {
-        private readonly MailgunService _mailgunService;
-
-        public NewsletterService(MailgunService mailgunService)
+        public HttpStatusCode SendEmail()
         {
-            _mailgunService = mailgunService;
-        }
+            var client = new RestClient
+            {
+                BaseUrl = new Uri("https://api.mailgun.net/v3"),
+                Authenticator = new HttpBasicAuthenticator("api",
+                    "key-137c11c4021afffb03433a088e2d03bd")
+            };
 
-        public async Task SendNewsletter()
-        {
-            await Task.FromResult<object>(_mailgunService.SendEmail());
+            var request = new RestRequest();
+            request.AddParameter("domain", "sandboxc0852d6e6a1c4f2685f9333b377bdb28.mailgun.org", ParameterType.UrlSegment);
+            request.Resource = "{domain}/messages";
+            request.AddParameter("from", "Mailgun Sandbox <postmaster@sandboxc0852d6e6a1c4f2685f9333b377bdb28.mailgun.org>");
+            request.AddParameter("to", "example@gmail.com");
+            request.AddParameter("subject", "World Cup Newsletter");
+            request.AddParameter("text", "Daily Summary");
+            request.Method = Method.POST;
+
+            var response = client.Execute(request);
+
+            return response.StatusCode;
         }
     }
-}
+
+
 
 Create NewsletterService in BusinessLogic.
 
-﻿using Avanade.AzureWorkshop.WebApp.Services;
-using System.Threading.Tasks;
-
-namespace Avanade.AzureWorkshop.WebApp.BusinessLogic
-{
     public class NewsletterService
     {
         private readonly MailgunService _mailgunService;
@@ -66,11 +70,12 @@ namespace Avanade.AzureWorkshop.WebApp.BusinessLogic
             await Task.FromResult<object>(_mailgunService.SendEmail());
         }
     }
-}
+
 
 Register new services in Autofac.
 
 Update Functions.cs
 
-                var newsletterService = scope.Resolve<NewsletterService>();
-                await newsletterService.SendNewsletter();
+         var newsletterService = scope.Resolve<NewsletterService>();
+         await newsletterService.SendNewsletter();
+
