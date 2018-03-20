@@ -322,3 +322,9 @@ Update `Functions.cs`, update ProcessTopic method body with the following code:
 ## Azure Service Bus full flow
 
 `git checkout service-bus-process-message`
+
+Publish the **WebApp**, then go to Azure Portal. Find the App Service and edit Application settings.
+
+![](https://image.ibb.co/dT4waH/service_bus_settings.png)
+
+Add application settings and connection strings. Save changes and restart the service.
