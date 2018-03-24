@@ -14,6 +14,18 @@ Add this code to **Topics** project, Functions.cs
             await WriteMessage("Newsletter arrived", textWriter);
         }
 
+Go to Portal Azure and go to Scheduler Job Collection resource. Click **Add**.
+
+![](https://image.ibb.co/bBQGH7/add_job.png)
+
+Populate action settings. Copy them from Web.config file.
+
+![](https://image.ibb.co/hkAoVS/action_settings.png)
+
+Populate schedule settings.
+
+![](https://image.ibb.co/mmq5AS/schedule_settings.png)
+
 Test connection by triggering a message from Portal Azure.
 
 ## Azure Scheduler Job Collection send email
