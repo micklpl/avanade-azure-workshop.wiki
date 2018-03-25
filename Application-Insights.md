@@ -1,0 +1,35 @@
+## Available tags
+
+`ai-request-timeline`
+
+## Configuration
+
+`git checkout ai-request-timeline`
+
+Open Visual Studio and install **Microsoft.ApplicationInsights.Web** Nuget package using either GUI:
+
+![](https://image.ibb.co/deJDVS/image.png)
+
+or Package Manager Console typing:
+
+`Install-Package Microsoft.ApplicationInsights.Web`
+
+Deploy your Application to Azure and make sure that your Web App Application Settings has **APPINSIGHTS_INSTRUMENTATIONKEY** filled
+
+Play around with your application. Open different team and player profiles. After few minutes you should be able to see some metrics on Application Insights main page:
+
+![](https://image.ibb.co/jXSe4n/image.png)
+
+## End-to-end transaction details
+
+Click **Search** on top bar
+
+![](https://image.ibb.co/gH0MH7/image.png)
+
+Type in _PlayerDetails_ and uncheck _Dependencies_ to get only request metrics.
+
+Open Single entry
+
+![](https://image.ibb.co/iRtmjn/image.png)
+
+Analyze all dependency calls. Try to open that page again (having images cached in blob storage) and compare timelines.
