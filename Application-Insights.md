@@ -33,3 +33,11 @@ Open Single entry
 ![](https://image.ibb.co/iRtmjn/image.png)
 
 Analyze all dependency calls. Try to open that page again (having images cached in blob storage) and compare timelines.
+
+## Exceptions
+
+Try to draw few games for Group 3. Once you get an exception browse to Azure Portal and open Application Insights.
+
+![](https://image.ibb.co/joidfS/image.png)
+
+Try to find out what happened and which method in application's logic fails.
