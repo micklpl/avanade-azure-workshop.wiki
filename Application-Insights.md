@@ -1,6 +1,6 @@
 ## Available tags
 
-`ai-request-timeline`
+`ai-request-timeline` `ai-telemetry-client`
 
 ## Configuration
 
@@ -41,3 +41,34 @@ Try to draw few games for Group 3. Once you get an exception browse to Azure Por
 ![](https://image.ibb.co/joidfS/image.png)
 
 Try to find out what happened and which method in application's logic fails.
+
+## Telemetry Client
+
+`git checkout ai-telemetry-client`
+
+Open **CorrelationIdFilter **class and consider it's purpose. Open **TelemtryService** and add following class body.
+
+    public class TelemetryService
+    {
+        private readonly TelemetryClient _telemetryClient;
+
+        public TelemetryService()
+        {
+            _telemetryClient = new TelemetryClient();
+        }
+
+        public void Log(string message, string correlationId)
+        {
+            _telemetryClient.TrackTrace($"{message}, {nameof(correlationId)}: {correlationId}");
+        }
+    }
+
+Deploy your application. Open Chrome Dev Tools and click `Network` tab
+
+![](https://image.ibb.co/mJ4qC7/image.png)
+
+Play one game. Observe Network tab. Try to find `PlayGame` request details. Find `X-Correlation-Id` response header.
+
+![](https://image.ibb.co/cdJiX7/image.png)
+
+Paste correlationId to Application Insights.
