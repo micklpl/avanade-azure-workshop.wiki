@@ -72,3 +72,5 @@ Play one game. Observe Network tab. Try to find `PlayGame` request details. Find
 ![](https://image.ibb.co/cdJiX7/image.png)
 
 Paste correlationId to Application Insights.
+
+![](https://image.ibb.co/g53Hs7/image.png)
