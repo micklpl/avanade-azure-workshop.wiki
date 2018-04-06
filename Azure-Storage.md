@@ -134,6 +134,8 @@ Expan tables and browse the data. Try to find:
 
 `git checkout storage-read-data`
 
+Make sure to restore all Nuget Packages
+
 Run the application and observe the data flow. 
 
 Open `TeamsRepository.cs` and implement two missing methods:
