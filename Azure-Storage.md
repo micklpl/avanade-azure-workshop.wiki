@@ -157,7 +157,7 @@ Open `TeamsRepository.cs` and implement two missing methods:
         return table.ExecuteQuery(query).OrderBy(f => f.Number);
     }
 
-Deploy your Web App, make sure that app settings contains table storage connection string. 
+Deploy your Web App. 
 
 ## Bing Search API
 
