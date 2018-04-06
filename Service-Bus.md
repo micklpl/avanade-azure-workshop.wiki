@@ -42,7 +42,7 @@ And
         public DateTime DateOfGame { get; set; }
     }
 
-Create `TopicService` and paste the following code:
+Create `TopicService` in `Services` directory and paste the following code:
 
     public class TopicService<TTopic> where TTopic : BaseMessageModel
     {
