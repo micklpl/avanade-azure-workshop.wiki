@@ -108,6 +108,9 @@ Create `TopicService` in `Services` directory and paste the following code:
         }
     }
 
+Register the TopicSercive in `Global.asax`.
+
+      builder.RegisterGeneric(typeof(TopicService<>));
 
 Open `BusinessLogic/TeamService.cs` class and add a TopicService property in TeamService.cs
 
