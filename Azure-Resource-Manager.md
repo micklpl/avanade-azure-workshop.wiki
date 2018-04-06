@@ -4,11 +4,11 @@
 
 ## Choose Subscription
 
-If you are subscribed to more than one subscription you can choose which one to use during deployment. Go to https://portal.azure.com, click on use profile at top right corner and click "View my bill".
+If you are subscribed to more than one subscription, you can choose which one to use during deployment. Go to https://portal.azure.com, click on the profile at top right corner and click "View my bill".
 
 ![View my bill](https://image.ibb.co/iVrcTS/view_my_bill.png)
 
-On left menu click "Subscriptions".
+On the left menu click "Subscriptions".
 
 ![Subscriptions](https://image.ibb.co/iLpmNn/subscriptions.png)
 
