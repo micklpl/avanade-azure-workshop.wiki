@@ -8,7 +8,7 @@
 Add **WindowsAzure.ServiceBus** NuGet to **Topics** project.
 ![](https://image.ibb.co/bJs2VH/install_windowsazure.png)
 
-Populate values of these keys in application settings in Azure Portal.
+Populate values of these keys in application settings in Azure Portal. Note, that you need to rename existing keys to the following ones:
 
 `<add key="serviceBusScheme" value="sb" />`
 
@@ -326,6 +326,9 @@ Update `Functions.cs`, update ProcessTopic method body with the following code:
                     throw;
                 }
             }
+
+Jump to next section to get entirely working solution.
+
 
 ## Azure Service Bus full flow
 
