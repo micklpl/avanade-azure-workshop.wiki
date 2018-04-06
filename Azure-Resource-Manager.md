@@ -40,4 +40,4 @@ Provide your credentials and continue.
 
 Run template deployment:
 
-`.\Deploy-AzureResourceGroup.ps1 -ResourceGroupLocation "southcentralus" -ResourceGroupName "AvanadeWorkshop" -TemplateFile ".\azuredeploy.json" -TemplateParametersFile ".\azuredeploy.parameters.json" -UploadArtifacts`
+`.\Deploy-AzureResourceGroup.ps1 -ResourceGroupLocation "northeurope" -ResourceGroupName "AvanadeWorkshop" -TemplateFile ".\azuredeploy.json" -TemplateParametersFile ".\azuredeploy.parameters.json" -UploadArtifacts`
