@@ -1,5 +1,7 @@
 Welcome to Azure PaaS Workshop.
 
+`git clone https://github.com/micklpl/avanade-azure-workshop.git`
+
 [Before You Begin](https://github.com/micklpl/avanade-azure-workshop/wiki/Before-You-Begin)
 
 [Part I: Azure Resource Manager](https://github.com/micklpl/avanade-azure-workshop/wiki/Azure-Resource-Manager)
