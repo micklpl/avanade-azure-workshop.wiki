@@ -11,7 +11,7 @@
 
 Click **Get Publish Profile** on App Service Overview tab. This will start `yourAppName.PublishSettings` file download. ![](https://image.ibb.co/dppohn/image.png)
 
-In Visual Studio right click on ASP.NET MVC project and select `Publish` option. Choose `Import` option and select file. Click `Publish` in the last step.
+In Visual Studio right click on ASP.NET MVC project and select `Publish` option. Choose `Import` or `Import Profile` in VS2017 option and select file. Click `Publish` in the last step.
 
 You should be able to browse your application deployed on azurewebsites.net domain.
 
