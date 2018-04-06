@@ -186,13 +186,13 @@ And the following code to Functions.cs file:
         }
     }
 
-Manually create games table in the storage. Publish the app. At this point you should be able to consume messages.
+Manually create `games` table in the storage. Publish the app. At this point you should be able to consume messages. Open Web Jobs logs to check if the message has arrived.
 
 ## Azure Service Bus process message
 
 `git checkout service-bus-add-webjob`
 
-Register services in the web jobs project. Add a new file `IocConfig.cs`:
+This part gives you a clear vision what are the proper steps to share services between an app and a web job. Read the step carefully and jump to the next step. Register services in the web jobs project. Add a new file `IocConfig.cs`:
 
     public class IocConfig
     {
@@ -327,7 +327,7 @@ Update `Functions.cs`, update ProcessTopic method body with the following code:
                 }
             }
 
-Jump to next section to get entirely working solution.
+Jump to the next section to get entirely working solution.
 
 
 ## Azure Service Bus full flow
