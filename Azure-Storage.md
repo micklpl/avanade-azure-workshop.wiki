@@ -169,7 +169,7 @@ Type in `Bing Search` and choose `Bing Search v7 APIs`. Create resource choosing
 
 ![](https://image.ibb.co/mfG1xn/image.png)
 
-Open `Keys` tab, copy first key and paste it into appSettings in Web.config as `bingImagesSearchKey` and in `Application Settings` of your Web App.
+Open `Keys` tab, copy first key and paste it into appSettings as `bingImagesSearchKey` and in `Application Settings` of your Web App.
 
 Run the application, browse player profiles.
 
