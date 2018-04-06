@@ -43,10 +43,6 @@ Run the app locally and observe footer value.
 
 Deploy your application and observe footer value.
 
-Go to `Scale up (App Service plan)` tab and choose `Free` tier.
-
-![](https://image.ibb.co/dLN1nH/image.png)
-
 Observe the footer
 
 Go to `Scale up (App Service plan)` tab and choose `B1 Basic` tier.
