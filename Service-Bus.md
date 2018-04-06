@@ -108,7 +108,7 @@ Create `TopicService` in `Services` directory and paste the following code:
         }
     }
 
-Register the TopicSercive in `Global.asax`.
+Register the `TopicService` in `Global.asax`.
 
       builder.RegisterGeneric(typeof(TopicService<>));
 
