@@ -24,7 +24,6 @@ Get values from Azure Portal. Click on Service Bus resource, go to "Shared acces
 
 Open `Models/ServiceBusModels` folder in WebApp and add following classes:
 
-    [DataContract]
     public class BaseMessageModel
     {
     }
@@ -33,7 +32,6 @@ And
 
     public class GameMessageModel : BaseMessageModel
     {
-        [DataMember]
         public string Group { get; set; }
         public string Team1Name { get; set; }
         public string Team2Name { get; set; }
