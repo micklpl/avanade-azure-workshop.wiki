@@ -66,7 +66,7 @@ Add two autoscaling rules:
 1. Increase the number of VMs by 1 each time when memory usage exceeds 90% for at least one hour
 2. Set the number of instances to 6 for weekends and to 8 for evenings (20-24) during workdays
 
-Go to `Scale up (App Service plan)` tab and switch back to `Free` tier.
+NOTE: use `+ Add a scale condition` on the bottom for each rule
 
 ## Working with App Settings
 
