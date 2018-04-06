@@ -22,7 +22,7 @@ Copy subscription id or name.
 
 Open Deploy-AzureResourceGroup.ps1 file and edit line 32.
 
-![Code](https://image.ibb.co/ivUaF7/id.png)
+![Code](https://image.ibb.co/mPpQxH/subscription_Id.png)
 
 Open **azuredeploy.parameters.json** file and edit line 6. Set custom value of a prefix.
 
