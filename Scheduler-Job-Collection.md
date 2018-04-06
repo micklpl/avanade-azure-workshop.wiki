@@ -85,8 +85,22 @@ Register new services in Autofac for both, **WepApp** and **Topics**.
 
 Update Functions.cs
 
-         var newsletterService = scope.Resolve<NewsletterService>();
-         await newsletterService.SendNewsletter();
+        public async Task ProcessNewsletter([ServiceBusTrigger(NewsletterTriggerName, SubscriptionName)] BrokeredMessage message, TextWriter textWriter)
+        {
+            using (var scope = Program.Container.BeginLifetimeScope())
+            {
+                try
+                {
+                    var newsletterService = scope.Resolve<NewsletterService>();
+                    await newsletterService.SendNewsletter();
+                }
+                catch (Exception ex)
+                {
+                    textWriter.WriteLine($"Unexpected error {ex.Message} {ex.StackTrace} {ex.InnerException}");
+                    throw;
+                }
+            }
+        }
 
 Trigger a message from Portal Azure.
 
