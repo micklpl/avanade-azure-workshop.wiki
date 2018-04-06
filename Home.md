@@ -1,4 +1,4 @@
-Welcome to Avanade Azure Workshop.
+Welcome to Azure PaaS Workshop.
 
 [Before You Begin](https://github.com/micklpl/avanade-azure-workshop/wiki/Before-You-Begin)
 
