@@ -8,7 +8,7 @@
 Add **WindowsAzure.ServiceBus** NuGet to **WebApp** project.
 ![](https://image.ibb.co/bJs2VH/install_windowsazure.png)
 
-Add Service Bus keys to Web.config.
+Add Service Bus keys to application settings in Azure Portal.
 
 `<add key="serviceBusScheme" value="sb" />`
 
