@@ -108,7 +108,12 @@ Create `TopicService` in `Services` directory and paste the following code:
         }
     }
 
-Open `BusinessLogic/TeamService.cs` class and add the code to send a message to the Service Bus. Put the code at the end of `PlayGame` method:
+
+Open `BusinessLogic/TeamService.cs` class and add a TopicService property in TeamService.cs
+
+    private readonly TopicService<GameMessageModel> _topicService;
+
+initialize it in the constructor and add the code to send a message to the Service Bus. Put the code at the end of `PlayGame` method:
 
             var gameMessageModel = new GameMessageModel
             {
