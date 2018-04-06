@@ -117,7 +117,7 @@ Implement `StoreTeams` and `StorePlayers` methods:
             }            
         }
 
-Open Azure Portal and navigate to storage account, open `Access keys` section and copy one of Connection Strings. Then paste it into `storageConnectionString` value in Web.config file.
+Open Azure Portal and navigate to storage account, open `Access keys` section and copy one of Connection Strings. Then paste it into AppSettings under `storageConnectionString` key.
 
 Run the application. Enter /Dev url and click `Fill Azure Table Storage` 
 
