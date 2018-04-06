@@ -132,6 +132,7 @@ initialize it in the constructor and add the code to send a message to the Servi
 
             _topicService.SendMessage(gameMessageModel);
 
+At this moment you should be able to deploy the app and add a message to the topic.
 
 ## Azure Service Bus add webjob
 
