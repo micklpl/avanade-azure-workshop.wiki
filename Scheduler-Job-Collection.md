@@ -26,7 +26,7 @@ Populate schedule settings.
 
 ![](https://image.ibb.co/mmq5AS/schedule_settings.png)
 
-Test connection by triggering a message from Portal Azure.
+Test connection by triggering a message from Portal Azure. Open Web Jobs logs to check if the message has arrived.
 
 ## Azure Scheduler Job Collection send email
 
