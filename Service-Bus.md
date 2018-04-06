@@ -10,13 +10,13 @@ Add **WindowsAzure.ServiceBus** NuGet to **WebApp** project.
 
 Populate values of these keys in application settings in Azure Portal.
 
-`<add key="serviceBusScheme" value="sb" />`
+`<add key="Azure.ServiceBus.Scheme" value="sb" />`
 
-`<add key="serviceBusServiceName" value="NAME_OF_SERVICE_BUS_RESOURCE" />`
+`<add key="Azure.ServiceBus.ServiceName" value="NAME_OF_SERVICE_BUS_RESOURCE" />`
 
-`<add key="serviceBusSharedAccessKeyName" value="RootManageSharedAccessKey" />`
+`<add key="Azure.ServiceBus.SharedAccessKeyName" value="RootManageSharedAccessKey" />`
 
-`<add key="serviceBusSharedAccessKeyValue" value="" />`
+`<add key="Azure.ServiceBus.SharedAccessKeyValue" value="" />`
 
 Get values from Azure Portal. Click on Service Bus resource, go to "Shared access policies" and copy one of the keys.
 
