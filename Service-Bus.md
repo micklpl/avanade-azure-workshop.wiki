@@ -5,7 +5,7 @@
 
 `git checkout service-bus-infrastructure`
 
-Add **WindowsAzure.ServiceBus** NuGet to **WebApp** project.
+Add **WindowsAzure.ServiceBus** NuGet to **Topics** project.
 ![](https://image.ibb.co/bJs2VH/install_windowsazure.png)
 
 Populate values of these keys in application settings in Azure Portal.
