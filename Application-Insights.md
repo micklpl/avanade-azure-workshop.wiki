@@ -8,7 +8,7 @@
 
 Open Visual Studio and install **Microsoft.ApplicationInsights.Web** Nuget package using Package Manager Console typing:
 
-`Install-Package Microsoft.ApplicationInsights.Web -Version 2.4.0`
+`Install-Package Microsoft.ApplicationInsights.Web -Version 2.4.1`
 
 Deploy your Application to Azure and make sure that your Web App Application Settings has **APPINSIGHTS_INSTRUMENTATIONKEY** filled
 
