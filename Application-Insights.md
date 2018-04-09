@@ -68,9 +68,8 @@ Providing following implementation:
                     var ai = new TelemetryClient();
                     ai.TrackException(filterContext.Exception);
                }
+               base.OnException(filterContext);
             }
-            base.OnException(filterContext);
-           }
        }
 
 Try to draw few games for Group 3. Once you get an exception browse to Azure Portal and open Application Insights.
