@@ -6,15 +6,15 @@
 
 `git checkout ai-request-timeline`
 
-Open Visual Studio and install **Microsoft.ApplicationInsights.Web** Nuget package using either GUI:
+Open Visual Studio and install **Microsoft.ApplicationInsights.Web** Nuget package using Package Manager Console typing:
 
-![](https://image.ibb.co/deJDVS/image.png)
-
-or Package Manager Console typing:
-
-`Install-Package Microsoft.ApplicationInsights.Web`
+`Install-Package Microsoft.ApplicationInsights.Web -Version 2.4.0`
 
 Deploy your Application to Azure and make sure that your Web App Application Settings has **APPINSIGHTS_INSTRUMENTATIONKEY** filled
+
+From Web App menu select Application Insights and restart your application
+
+![](https://image.ibb.co/mMRrRc/image.png)
 
 Play around with your application. Open different team and player profiles. After few minutes you should be able to see some metrics on Application Insights main page:
 
