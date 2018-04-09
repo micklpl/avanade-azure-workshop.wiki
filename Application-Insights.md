@@ -16,6 +16,16 @@ From Web App menu select Application Insights and restart your application
 
 ![](https://image.ibb.co/mMRrRc/image.png)
 
+You can add 
+
+     <Channel>
+       <MaxTelemetryBufferCapacity>5</MaxTelemetryBufferCapacity>
+     </Channel>
+   </ApplicationInsights>
+
+
+in **ApplicationInsights.config** file to force AI to flush buffer more frequently.
+
 Play around with your application. Open different team and player profiles. After few minutes you should be able to see some metrics on Application Insights main page:
 
 ![](https://image.ibb.co/jXSe4n/image.png)
@@ -35,6 +45,33 @@ Open Single entry
 Analyze all dependency calls. Try to open that page again (having images cached in blob storage) and compare timelines.
 
 ## Exceptions
+
+Open `FilterConfig.cs` and replace default Exception handling with following implementation:
+
+       public class FilterConfig
+       {
+           public static void RegisterGlobalFilters(GlobalFilterCollection filters)
+           {
+               filters.Add(new AiHandleErrorAttribute());
+           }
+       }
+
+Providing following implementation:
+
+       [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, Inherited = true, AllowMultiple = true)]
+       public class AiHandleErrorAttribute : HandleErrorAttribute
+       {
+           public override void OnException(ExceptionContext filterContext)
+           {
+               if (filterContext != null && filterContext.HttpContext != null && filterContext.Exception != null)
+               {
+                    var ai = new TelemetryClient();
+                    ai.TrackException(filterContext.Exception);
+               }
+            }
+            base.OnException(filterContext);
+           }
+       }
 
 Try to draw few games for Group 3. Once you get an exception browse to Azure Portal and open Application Insights.
 
