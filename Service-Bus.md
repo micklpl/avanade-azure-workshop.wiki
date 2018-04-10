@@ -144,7 +144,7 @@ Right click on **WebApp** project and add `New Azure WebJob Project`.
 
 Make sure that newly created project is in the same .Net Framework version.
 
-Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **WebApp** project.
+Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **Topics** project.
 
 ![](https://image.ibb.co/hKzhVH/install_servicebus.png)
 
