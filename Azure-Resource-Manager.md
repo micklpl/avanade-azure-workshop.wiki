@@ -2,7 +2,9 @@
 
 `rm-template`
 
-## Choose Subscription
+## Deployment
+
+`git checkout rm-template`
 
 If you are subscribed to more than one subscription, you can choose which one to use during deployment. Go to https://portal.azure.com, click on the profile at top right corner and click "View my bill".
 
@@ -16,13 +18,10 @@ Copy subscription id or name.
 
 ![Subscription name](https://image.ibb.co/hwhUa7/my_subscriptions.png)
 
-## Deployment
+Open Deploy-AzureResourceGroup.ps1 file and edit line 32. Paste your subscription id into quotes.
 
-`git checkout rm-template`
-
-Open Deploy-AzureResourceGroup.ps1 file and edit line 32.
-
-![Code](https://image.ibb.co/mPpQxH/subscription_Id.png)
+    $subscriptionId = ""
+    Select-AzureRmSubscription -SubscriptionId $subscriptionId
 
 Open **azuredeploy.parameters.json** file and edit line 6. Set custom value of a prefix.
 
