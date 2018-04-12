@@ -1,26 +1,26 @@
 ## Available tags
 `service-bus-send-message` `service-bus-add-webjob` `service-bus-process-message`
 
-## Azure Service Bus add webjob
+## Azure Service Bus send messeage and add webjob
 
 `git checkout service-bus-send-message`
 
-Populate values of these keys in application settings in Azure Portal.
+Populate values of these keys in application settings in Azure Portal. All settings except **serviceBusSharedAccessKeyValue** should already be done as they come from ARM templete. If you want to run your app locally you have to populate all of them.
 
 `<add key="serviceBusScheme" value="sb" />`
 
-`<add key="serviceBusServiceName" value="NAME_OF_SERVICE_BUS_RESOURCE" />`
+`<add key="serviceBusServiceName" value="NAME_OF_SERVICE_BUS_RESOURCE_ALREADY_HERE" />`
 
 `<add key="serviceBusSharedAccessKeyName" value="RootManageSharedAccessKey" />`
 
-`<add key="serviceBusSharedAccessKeyValue" value="" />`
+`<add key="serviceBusSharedAccessKeyValue" value="PASTE_RootManageSharedAccessKey_HERE" />`
 
 Get values from Azure Portal. Click on Service Bus resource, go to "Shared access policies" and copy one of the keys.
 
 ![](https://image.ibb.co/nmEPAH/servicebus_keys.png)
 
 
-Right click on **WebApp** project and add `New Azure WebJob Project`.
+Right click on **WebApp** project and add **New Azure WebJob Project**.
 
 ![](https://image.ibb.co/eD1J4c/add_webjob.png)
 
@@ -68,14 +68,10 @@ And the following code to Functions.cs file:
         }
     }
 
-Manually create `games` table in the storage. Publish the app. At this point you should be able to consume messages. Open Web Jobs logs to check if the message has arrived.
+Publish the app. At this point you should be able to consume messages. Open Web Jobs logs to check if the message has arrived. You should be able to see which group has played a game.
 
 ## Azure Service Bus full flow
 
 `git checkout service-bus-process-message`
 
-Publish the **WebApp**, then go to Azure Portal. Find the App Service and edit Application settings.
-
-![](https://image.ibb.co/dT4waH/service_bus_settings.png)
-
-Add application settings and connection strings. Save changes and restart the service.
+At this commit you get a logic that save played game when message is process. Publish the **WebApp**, and play some games. Analyze the code and see what teams advance to the next stage of championships.
