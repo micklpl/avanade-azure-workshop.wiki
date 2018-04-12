@@ -14,20 +14,20 @@ On the left menu click "Subscriptions".
 
 ![Subscriptions](https://image.ibb.co/iLpmNn/subscriptions.png)
 
-Copy subscription id or name.
+Copy subscription id.
 
 ![Subscription name](https://image.ibb.co/hwhUa7/my_subscriptions.png)
 
-Open Deploy-AzureResourceGroup.ps1 file and edit line 32. Paste your subscription id into quotes.
+Open **Deploy-AzureResourceGroup.ps1** file and edit line 32. Paste your subscription id into quotes.
 
     $subscriptionId = ""
     Select-AzureRmSubscription -SubscriptionId $subscriptionId
 
-Open **azuredeploy.parameters.json** file and edit line 6. Set custom value of a prefix.
+Open **azuredeploy.parameters.json** file and edit line 6. Set some custom value of the parameter avanadeAppEnvironment. The value should be unique among learners.
 
 ![Code](https://image.ibb.co/bResCn/code.png)
 
-Open PowerShell window from:
+Open PowerShell window from the following directory:
 
 `\avanade-azure-workshop\src\Avanade.AzureWorkshop\Avanade.AzureWorkshop.ResourceGroup`.
 
