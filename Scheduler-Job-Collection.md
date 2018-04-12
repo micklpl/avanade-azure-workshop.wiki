@@ -81,7 +81,7 @@ Create NewsletterService in BusinessLogic.
         }
     }
 
-Register new services in Autofac for both, **WepApp** and **Topics**.
+A task for you! Register new services in Autofac for both, **WepApp** and **Topics**.
 
 Update Functions.cs
 
