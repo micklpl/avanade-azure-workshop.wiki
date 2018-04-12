@@ -1,11 +1,11 @@
 ## Available tags
-`service-bus-send-message` `service-bus-add-webjob` `service-bus-process-message`
+`service-bus-send-message` `service-bus-process-message`
 
 ## Azure Service Bus send messeage and add webjob
 
 `git checkout service-bus-send-message`
 
-Populate values of these keys in application settings in Azure Portal. All settings except **serviceBusSharedAccessKeyValue** should already be done as they come from ARM templete. If you want to run your app locally you have to populate all of them.
+Populate values of these keys in application settings in Azure Portal. All settings except **serviceBusSharedAccessKeyValue** should already be done as they come from ARM templete. If you want to run your app locally you have to populate all of them in **Web.config**.
 
 `<add key="serviceBusScheme" value="sb" />`
 
