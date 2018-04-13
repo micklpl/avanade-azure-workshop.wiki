@@ -81,9 +81,9 @@ Create NewsletterService in BusinessLogic.
         }
     }
 
-A task for you! Register new services in Autofac for both, **WepApp** and **Topics**.
+Surprise! A task for you! Register new services in Autofac for both, **WepApp** and **Topics**.
 
-Update Functions.cs
+Update Functions.cs and you are ready to go.
 
         public async Task ProcessNewsletter([ServiceBusTrigger(NewsletterTriggerName, SubscriptionName)] BrokeredMessage message, TextWriter textWriter)
         {
