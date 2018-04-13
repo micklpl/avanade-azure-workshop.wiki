@@ -5,7 +5,7 @@
 
 `git checkout service-bus-send-message`
 
-Populate values of these keys in application settings in Azure Portal. All settings except **serviceBusSharedAccessKeyValue** should already be done as they come from ARM templete. If you want to run your app locally you have to populate all of them in **Web.config**.
+Populate values of these keys in application settings in Azure Portal. All settings except **serviceBusSharedAccessKeyValue** should have already been set as they come from ARM templete. If you want to run your app locally you have to populate all of them in **Web.config**.
 
 `<add key="serviceBusScheme" value="sb" />`
 
@@ -15,16 +15,18 @@ Populate values of these keys in application settings in Azure Portal. All setti
 
 `<add key="serviceBusSharedAccessKeyValue" value="PASTE_RootManageSharedAccessKey_HERE" />`
 
-Get values from Azure Portal. Click on Service Bus resource, go to "Shared access policies" and copy one of the keys.
+Get missing values from Azure Portal. Click on the Service Bus resource, go to "Shared access policies" and copy one of the keys.
 
 ![](https://image.ibb.co/nmEPAH/servicebus_keys.png)
 
 
-Right click on **WebApp** project and add **New Azure WebJob Project**.
+Now it is time to add a web job to the project. Right click on **WebApp** project and add **New Azure WebJob Project**.
 
 ![](https://image.ibb.co/eD1J4c/add_webjob.png)
 
-Make sure that newly created project is in the same .Net Framework version.
+Important! Make sure that newly created project is in the same .Net Framework version. They should be for instance 4.5.2 like in our example:
+
+![](https://image.ibb.co/eXdX7S/web_App_Version.png)![](https://image.ibb.co/d7XEMn/topic_Version.png)
 
 Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **Topics** project.
 
