@@ -24,7 +24,7 @@ Now it is time to add a web job to the project. Right click on **WebApp** projec
 
 ![](https://image.ibb.co/eD1J4c/add_webjob.png)
 
-Important! Make sure that newly created project is in the same .Net Framework version. They should be for instance 4.5.2 like in our example:
+**Important!** Make sure that newly created project is in the same .Net Framework version. They should be for instance 4.5.2 like in our example:
 
 ![](https://image.ibb.co/eXdX7S/web_App_Version.png)![](https://image.ibb.co/d7XEMn/topic_Version.png)
 
@@ -32,7 +32,9 @@ Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **Topics** p
 
 ![](https://image.ibb.co/hKzhVH/install_servicebus.png)
 
-Check if other packages such as `Newtonsoft.Json` and `WindowsAzure.Storage` are at same versions across other projects.
+Check if other packages such as `Newtonsoft.Json` and `WindowsAzure.Storage` are at same versions across other projects. To do so, right click on the solution, then go to "Manage NuGet Packages for solution..."
+
+![](https://image.ibb.co/fn4VSS/Newtonsoft.png)![](https://image.ibb.co/hDuVSS/Windows_Azure_Storage.png)
 
 Paste the following code to Program.cs file:
 
