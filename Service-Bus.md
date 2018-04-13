@@ -32,7 +32,7 @@ Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **Topics** p
 
 ![](https://image.ibb.co/hKzhVH/install_servicebus.png)
 
-Check if other packages such as `Newtonsoft.Json` and `WindowsAzure.Storage` are at same versions across other projects. To do so, right click on the solution, then go to "Manage NuGet Packages for solution..."
+**Important!** Check if other packages such as `Newtonsoft.Json` and `WindowsAzure.Storage` are at same versions across other projects. To do so, right click on the solution, then go to "Manage NuGet Packages for solution..."
 
 ![](https://image.ibb.co/fn4VSS/Newtonsoft.png)![](https://image.ibb.co/hDuVSS/Windows_Azure_Storage.png)
 
