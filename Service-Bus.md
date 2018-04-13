@@ -72,10 +72,16 @@ And the following code to Functions.cs file:
         }
     }
 
-Publish the app. At this point you should be able to consume messages. Open Web Jobs logs to check if the message has arrived. You should be able to see which group has played a game.
+Publish the app. At this point you should be able to consume messages. Open Web Jobs logs to check if the message has arrived.
+
+![](https://image.ibb.co/nnZp47/webJobs.png)
+
+You should be able to see which group has played a game.
+
+![](https://image.ibb.co/kKwmj7/web_Jobs_Logs.png)
 
 ## Azure Service Bus full flow
 
 `git checkout service-bus-process-message`
 
-At this commit you get a logic that save played game when message is process. Publish the **WebApp**, and play some games. Analyze the code and see what teams advance to the next stage of championships.
+At this commit you get a logic that saves played game when message is process. Publish the **WebApp**, and play some games. Analyze the code and see what teams advance to the next stage of championships.
