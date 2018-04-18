@@ -35,7 +35,7 @@ Navigate back to alerts tab. Observe the results.
 
 You should be able to see that the event has happened.
 
-## Scaling
+## Scaling (optional)
 
 `git checkout web-app-scaling`
 
