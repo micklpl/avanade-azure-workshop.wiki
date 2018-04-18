@@ -18,7 +18,7 @@ Copy subscription id.
 
 ![Subscription name](https://image.ibb.co/hwhUa7/my_subscriptions.png)
 
-Open **Deploy-AzureResourceGroup.ps1** file and edit line 32. Paste your subscription id into quotes.
+Open **Deploy-AzureResourceGroup.ps1** file and edit line 29. Paste your subscription id into quotes.
 
     $subscriptionId = ""
     Select-AzureRmSubscription -SubscriptionId $subscriptionId
