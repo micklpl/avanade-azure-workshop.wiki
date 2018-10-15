@@ -1,7 +1,7 @@
 ## Available tags
 `service-bus-send-message` `service-bus-process-message`
 
-## Azure Service Bus send messeage and add webjob
+## Azure Service Bus send message and add webjob
 
 `git checkout service-bus-send-message`
 
