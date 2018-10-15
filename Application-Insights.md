@@ -82,7 +82,7 @@ Try to find out what happened and which method in application's logic fails.
 
 `git checkout ai-telemetry-client`
 
-Open **CorrelationIdFilter **class and consider it's purpose. Open **TelemtryService** and add following class body.
+Open **CorrelationIdFilter** class and consider it's purpose. Open **TelemetryService** and add following class body.
 
     public class TelemetryService
     {
