@@ -45,19 +45,25 @@ Deploy your application and observe footer value.
 
 Observe the footer
 
-Go to `Scale up (App Service plan)` tab and choose `B1 Basic` tier.
+Open `Application settings` and switch Platform to 32-bit and turn off 'Always On` setting
 
-![](https://image.ibb.co/jkXYyS/image.png)
+Go to `Scale up (App Service plan)` tab and choose `Dev/test: Shared infrastructure` tier.
+
+![](https://i.imgur.com/ksNfVhq.png)
 
 Refresh the website and observe footer value.
 
-Open DevController.cs and then naviagate to `/Dev` on your Azure deployment.
+Open `DevController.cs` and then navigate to `/Dev` on your Azure deployment.
 
-Go to `Scale out (App Service plan)` tab and increase the number of instances.
+Go to `Scale up (App Service plan)` tab and choose `Dev/test: B1` tier.
 
-Go to `Scale up (App Service plan)` tab and choose `S1 Standard` tier.
+![](https://i.imgur.com/6vk0yIU.png)
 
-![](https://image.ibb.co/bPcrJS/image.png)
+Go to `Scale out (App Service plan)` tab and increase the number of instances (using slider).
+
+Go to `Scale up (App Service plan)` tab and choose `Production S1` tier.
+
+![](https://i.imgur.com/iL23TPF.png)
 
 Go to `Scale out (App Service plan)` tab.
 
