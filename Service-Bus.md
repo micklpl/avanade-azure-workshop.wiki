@@ -86,6 +86,6 @@ You should be able to see which group has played a game.
 
 Before you run anything, please make sure that option `Always On` is set to `On` in application settings.
 
-Create manually new table *games* using Azure Storage Explorer.
+Create manually new table **games** using Azure Storage Explorer.
 
 At this commit you get a logic that saves played game when message is process. Publish the **WebApp**, and play some games. Analyze the code and see what teams advance to the next stage of championships.
