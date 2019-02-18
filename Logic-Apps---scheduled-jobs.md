@@ -112,6 +112,6 @@ Update Functions.cs and you are ready to go.
 
 Trigger a message from Portal Azure.
 
-## Azure Scheduler Job Collection code complete
+## Azure Logic Apps code complete
 
 `git checkout scheduler-send-email`
