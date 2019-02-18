@@ -28,7 +28,7 @@ Now it is time to add a web job to the project. Right click on **WebApp** projec
 
 ![](https://image.ibb.co/eXdX7S/web_App_Version.png)![](https://image.ibb.co/d7XEMn/topic_Version.png)
 
-Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **Topics** project.
+It would be better if you add NuGet packages by managing them in whole solution context, so you are sure all packages are at the same version across all projects. Add **Autofac** and **Microsoft.Azure.WebJobs.ServiceBus** NuGet to **Topics** project.
 
 ![](https://image.ibb.co/hKzhVH/install_servicebus.png)
 
