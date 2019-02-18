@@ -1,7 +1,7 @@
 ## Available tags
 `scheduler-consume-message` `scheduler-send-email`
 
-## Azure Scheduler Job Collection consume message
+## Azure Logic Apps consume message
 
 `git checkout service-bus-process-message`
 
@@ -14,21 +14,29 @@ Add this code to **Topics** project, Functions.cs
             await WriteMessage("Newsletter arrived", textWriter);
         }
 
-Go to Portal Azure and go to Scheduler Job Collection resource. Click **Add**.
+Go to Portal Azure and add a new resource of the type of **Logic App**.
 
-![](https://image.ibb.co/bBQGH7/add_job.png)
+![](https://i.ibb.co/xYcF6Fd/add-logic-app.png)
 
-Populate action settings. Copy them from Web.config file.
+Choose recurring trigger.
 
-![](https://image.ibb.co/hkAoVS/action_settings.png)
+![](https://i.ibb.co/pxs32kC/start-with.png)
 
-Populate schedule settings.
+Set the frequency of the trigger.
 
-![](https://image.ibb.co/mmq5AS/schedule_settings.png)
+![](https://i.ibb.co/G7ZGW5S/set-trigger.png)
 
-Test connection by triggering a message from Portal Azure. Open Web Jobs logs to check if the message has arrived.
+Add another step which sends a message to the Service Bus.
 
-## Azure Scheduler Job Collection send email
+![](https://i.ibb.co/xMy24XG/send-message.png)
+
+Choose the topic from the list, add **Content** parameter and set some value there.
+
+![](https://i.ibb.co/FJrCyrs/send-message-content.png)
+
+Test connection by running the trigger manually or wait for it. Open Web Jobs logs to check if the message has arrived.
+
+## Azure Logic Apps send email
 
 `git scheduler-consume-message`
 
