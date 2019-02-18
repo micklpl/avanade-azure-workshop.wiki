@@ -72,7 +72,7 @@ And the following code to Functions.cs file:
         }
     }
 
-Publish the app. At this point you should be able to consume messages. Open Web Jobs logs to check if the message has arrived.
+Add reference to Avanade.AzureWorkshop.WebApp, check if all compiles and publish the app. At this point you should be able to consume messages. Open Web Jobs logs to check if the message has arrived.
 
 ![](https://image.ibb.co/nnZp47/webJobs.png)
 
