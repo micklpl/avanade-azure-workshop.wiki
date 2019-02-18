@@ -72,7 +72,11 @@ And the following code to Functions.cs file:
         }
     }
 
-Add reference to Avanade.AzureWorkshop.WebApp, check if all compiles and publish the app. At this point you should be able to consume messages. Open Web Jobs logs to check if the message has arrived.
+Add reference to **Avanade.AzureWorkshop.WebApp**, check if all compiles and publish the app. At this point you should be able to consume messages.
+
+**STOP** a task for you! Using Storage Explorer, create a **games** table.
+
+Now, you can play a game, simply click "play a game" link under group stadings. Open Web Jobs logs to check if the message has arrived.
 
 ![](https://image.ibb.co/nnZp47/webJobs.png)
 
