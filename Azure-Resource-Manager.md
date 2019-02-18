@@ -8,7 +8,7 @@
 
 If you are subscribed to more than one subscription, you can choose which one to use during deployment. Go to https://portal.azure.com, expand menu on the left and click on "Cost Management + Billing".
 
-![View my bill](https://i.ibb.co/LYB4W1v/left-menu.png)
+![View my bill](https://i.ibb.co/Sxf3cZn/left-menu.png)
 
 Copy subscription id.
 
