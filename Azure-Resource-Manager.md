@@ -6,17 +6,13 @@
 
 `git checkout rm-template`
 
-If you are subscribed to more than one subscription, you can choose which one to use during deployment. Go to https://portal.azure.com, click on the profile at top right corner and click "View my bill".
+If you are subscribed to more than one subscription, you can choose which one to use during deployment. Go to https://portal.azure.com, expand menu on the left and click on "Cost Management + Billing".
 
-![View my bill](https://image.ibb.co/iVrcTS/view_my_bill.png)
-
-On the left menu click "Subscriptions".
-
-![Subscriptions](https://image.ibb.co/iLpmNn/subscriptions.png)
+![View my bill](https://i.ibb.co/LYB4W1v/left-menu.png)
 
 Copy subscription id.
 
-![Subscription name](https://image.ibb.co/hwhUa7/my_subscriptions.png)
+![Subscription name](https://i.ibb.co/gywTVpx/my-subscriptions.png)
 
 Open **Deploy-AzureResourceGroup.ps1** file and edit line 29. Paste your subscription id into quotes.
 
