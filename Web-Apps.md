@@ -61,7 +61,7 @@ Go to `Scale up (App Service plan)` tab and choose `Dev/test: B1` tier.
 
 Go to `Scale out (App Service plan)` tab and increase the number of instances (using slider).
 
-Go to `Scale up (App Service plan)` tab and choose `Production S1` tier.
+Go to `Scale up (App Service plan)` tab and choose `Production S1` tier. Apply the change.
 
 ![](https://i.imgur.com/iL23TPF.png)
 
