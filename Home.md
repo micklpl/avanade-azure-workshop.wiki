@@ -12,7 +12,7 @@ Welcome to Azure PaaS Workshop.
 
 [Part IV: Service Bus](https://github.com/micklpl/avanade-azure-workshop/wiki/Service-Bus)
 
-[Part V: Scheduler Job Collection](https://github.com/micklpl/avanade-azure-workshop/wiki/Scheduler-Job-Collection)
+[Part V: Logic Apps](https://github.com/micklpl/avanade-azure-workshop/wiki/Scheduler-Job-Collection)
 
 [Part VI: Application Insights](https://github.com/micklpl/avanade-azure-workshop/wiki/Application-Insights)
 
