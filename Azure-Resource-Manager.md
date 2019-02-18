@@ -31,7 +31,9 @@ Type:
 
 `Login-AzureRmAccount`
 
-Provide your credentials and continue.
+Provide your credentials and continue. Now, allow untrusted script to be run:
+
+`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
 
 Run template deployment:
 
