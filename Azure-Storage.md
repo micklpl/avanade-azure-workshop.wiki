@@ -165,7 +165,7 @@ Deploy your Web App.
 
 Open Azure Portal and Navigate to your Resource Group. Add New Resource.
 
-Type in `Bing Search` and choose `Bing Search v7 APIs`. Create resource choosing S3 pricing tier.
+Type in `Bing Search` and choose `Bing Search v7`. Create resource choosing S3 pricing tier.
 
 ![](https://image.ibb.co/mfG1xn/image.png)
 
