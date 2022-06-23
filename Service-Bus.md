@@ -84,14 +84,8 @@ You should be able to see which group has played a game.
 
 ![](https://image.ibb.co/kKwmj7/web_Jobs_Logs.png)
 
-## Azure Service Bus full flow
+At this commit you get a logic that saves played game when the message is processed. Play some games, analyze the code and see which teams advance to the next stage of championships.
 
-`git checkout service-bus-process-message`
+## Obstacles
 
-Before you run anything, please make sure that option `Always On` is set to `On` in application settings.
-
-Web job also need access to the storage. Either add the settings **storageConnectionString** to application settings or fill it in **Aoo.config** file in Avanade.AzureWorkshop.Topics project.
-
-`<add key="storageConnectionString" value="PASTE_THE_CONNECTION_STRING_HERE" />`
-
-At this commit you get a logic that saves played game when message is process. Publish the **WebApp**, and play some games. Analyze the code and see what teams advance to the next stage of championships.
+Please check that option `Always On` is set to `On` in application settings.
